@@ -78,7 +78,6 @@ export interface CooperativesData {
   by_region: Record<string, number>;
   ratios_per_1000_exploitations: Record<string, number>;
   services_by_region: Record<string, { marches: number; cooperatives: number; pepinieres: number }>;
-  ml_clusters?: { region: string; cluster: number; stats: Record<string, number> }[];
 }
 
 export const checkHealth = () =>
@@ -327,4 +326,3 @@ export function statsFromGeojson(
   };
 }
 
-export default api;

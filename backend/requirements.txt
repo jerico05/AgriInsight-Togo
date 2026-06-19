@@ -4,5 +4,4 @@ pandas>=2.1.0
 geopandas>=0.14.0
 pydantic>=2.5.0
 python-dotenv>=1.0.0
-google-generativeai>=0.8.0
 shapely>=2.0.0

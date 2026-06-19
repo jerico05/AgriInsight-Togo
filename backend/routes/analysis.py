@@ -1,19 +1,9 @@
 from fastapi import APIRouter, HTTPException, Query
 
 from services.data_loader import LAYER_NAMES, enrich_zaap, load_indicators
-from services.layer_analysis import LAYER_META, analyze_layer
+from services.layer_analysis import analyze_layer
 
 router = APIRouter(prefix="/api/analysis", tags=["analysis"])
-
-
-@router.get("/layers")
-def list_layer_analyses():
-    return {
-        "layers": [
-            {"id": k, "label": v["label"], "color": v["color"]}
-            for k, v in LAYER_META.items()
-        ]
-    }
 
 
 @router.get("/layer/{name}")
@@ -50,7 +40,6 @@ def cooperatives_analysis():
     return {
         **data.get("cooperatives", {}),
         "services_by_region": data.get("services_by_region", {}),
-        "ml_clusters": data.get("ml_clusters", []),
     }
 
 
@@ -59,18 +48,3 @@ def rural_development_analysis():
     from services.rural_development import load_rural_development
 
     return load_rural_development()
-
-
-@router.get("/decision")
-def decision_analysis():
-    """Moteur IA d'aide à la décision territoriale."""
-    from ai.decision_engine import run_decision_analysis
-
-    return run_decision_analysis()
-
-
-@router.get("/decision/report")
-def decision_report():
-    from ai.decision_engine import generate_decision_report
-
-    return generate_decision_report()

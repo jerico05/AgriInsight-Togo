@@ -1,27 +1,27 @@
 # AgriInsight Togo
 
-Plateforme d'intelligence géospatiale augmentée par l'IA pour l'aide à la décision agricole au Togo.
+Plateforme d'intelligence géospatiale pour l'aide à la décision agricole au Togo.
 
 ## Fonctionnalités
 
-- **Vue d'ensemble** — KPIs et accès rapide aux analyses
-- **Analyses détaillées** — Une fenêtre par jeu de données (exploitations, coopératives, ZAAP, marchés, pépinières, accessibilité) avec carte Togo compacte et pins colorés
-- **Intelligence IA** — Insights automatiques + assistant conversationnel (Gemini Flash gratuit ou mode local)
+- **Tableau de bord** — KPIs, cartographie d'intensité régionale, graphiques
+- **Analyses détaillées** — Exploitations, coopératives, ZAAP, marchés, pépinières, accessibilité, développement rural
+- **IA décisionnelle** — Scores de priorité territoriale, recommandations d'infrastructures, rapports
+- **Rapports** — Génération et export Markdown par page d'analyse
 
 ## Sources de données
 
-Données officielles collectées via [opendata.gouv.tg](https://opendata.gouv.tg) :
+Données officielles via [opendata.gouv.tg](https://opendata.gouv.tg) :
 
 - Grandes et petites exploitations, plantations
 - ZAAP (formes et champs individuels)
 - Coopératives, marchés, pépinières
-- Agriculture & développement rural
+- Indicateurs Agriculture & développement rural (Banque mondiale)
 
 ## Prérequis
 
 - Python 3.11+
 - Node.js 18+
-- (Optionnel) Clé API Gemini gratuite : [Google AI Studio](https://aistudio.google.com/)
 
 ## Installation
 
@@ -33,17 +33,13 @@ python scripts/download_data.py
 # 2. Prétraitement
 python scripts/preprocess.py
 
-# 3. Backend (API Python — pas Node.js seul)
+# 3. Backend
 cd backend
 pip install -r requirements.txt
-cp ../.env.example ../.env   # Ajoutez votre GEMINI_API_KEY
+powershell -ExecutionPolicy Bypass -File run.ps1   # Windows
+# ou : python -m uvicorn main:app --reload --port 8000
 
-# Une des commandes suivantes :
-uvicorn main:app --reload --port 8000
-# ou : npm run dev
-# ou : .\run.ps1   (Windows)
-
-# 4. Frontend (nouveau terminal — React)
+# 4. Frontend (nouveau terminal)
 cd frontend
 npm install
 npm run dev
@@ -57,24 +53,29 @@ Ouvrez **http://localhost:5173**
 agri-insight-togo/
 ├── data/raw/          # CSV téléchargés
 ├── data/processed/    # GeoJSON
-├── data/exports/      # indicators.json
-├── scripts/           # Collecte et preprocessing
+├── data/exports/      # indicators.json, agriculture_rural.json
+├── scripts/           # Collecte, preprocessing, vérification API, rapports Word
 ├── backend/           # API FastAPI
 └── frontend/          # React + Vite + Tailwind
 ```
 
-## API
+## API principale
 
 | Endpoint | Description |
 |---|---|
-| `GET /api/kpis` | Indicateurs clés |
+| `GET /api/kpis` | Indicateurs clés nationaux |
 | `GET /api/layers/{name}` | Couche GeoJSON |
-| `GET /api/analysis/density` | Analyse densité |
+| `GET /api/analysis/density` | Densité par région |
 | `GET /api/analysis/zaap` | Couverture ZAAP |
-| `GET /api/analysis/accessibility` | Accessibilité services |
+| `GET /api/analysis/accessibility` | Accessibilité aux services |
+| `GET /api/analysis/cooperatives` | Réseau coopératif |
+| `GET /api/analysis/rural-development` | Indicateurs développement rural |
 | `GET /api/analysis/layer/{name}` | Analyse détaillée par couche |
-| `GET /api/insights` | Insights IA |
-| `POST /api/chat` | Assistant conversationnel |
+| `GET /api/insights` | Insights automatiques |
+| `GET /api/decision/analysis` | Aide à la décision territoriale |
+| `GET /api/reports/*` | Rapports d'analyse (Markdown) |
+
+Vérification : `python scripts/verify_api.py`
 
 ## Licence données
 

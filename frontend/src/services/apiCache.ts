@@ -30,13 +30,3 @@ export function cachedFetch<T>(key: string, fetcher: () => Promise<T>, ttlMs = D
     return data;
   });
 }
-
-export function invalidateCache(prefix?: string): void {
-  if (!prefix) {
-    store.clear();
-    return;
-  }
-  for (const key of store.keys()) {
-    if (key.startsWith(prefix)) store.delete(key);
-  }
-}

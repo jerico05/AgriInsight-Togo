@@ -5,11 +5,6 @@ from services.data_loader import LAYER_NAMES, layer_to_geojson
 router = APIRouter(prefix="/api", tags=["layers"])
 
 
-@router.get("/layers")
-def list_layers():
-    return {"layers": LAYER_NAMES}
-
-
 @router.get("/layers/{name}")
 def get_layer(
     name: str,
