@@ -1,0 +1,281 @@
+{
+  "kpis": {
+    "total_exploitations": 16250,
+    "grandes_exploitations": 220,
+    "petites_exploitations": 13119,
+    "plantations": 2911,
+    "zaap_count": 144,
+    "zaap_area_ha": 33391.4,
+    "cooperatives": 6859,
+    "marches": 1078,
+    "pepinieres": 728
+  },
+  "density": {
+    "by_region": {
+      "Maritime": {
+        "grandes": 64,
+        "petites": 5441,
+        "plantations": 195,
+        "total": 5700
+      },
+      "Plateaux": {
+        "grandes": 71,
+        "petites": 1457,
+        "plantations": 1091,
+        "total": 2619
+      },
+      "Centrale": {
+        "grandes": 27,
+        "petites": 389,
+        "plantations": 819,
+        "total": 1235
+      },
+      "Kara": {
+        "grandes": 41,
+        "petites": 1429,
+        "plantations": 487,
+        "total": 1957
+      },
+      "Savanes": {
+        "grandes": 17,
+        "petites": 4403,
+        "plantations": 319,
+        "total": 4739
+      }
+    },
+    "top_prefectures": {
+      "Tône": 1864,
+      "Avé": 1181,
+      "Lacs": 1011,
+      "Zio": 910,
+      "Bas-Mono": 901,
+      "Kozah": 853,
+      "Tandjoaré": 844,
+      "Yoto": 778,
+      "Vo": 614,
+      "Agou": 595
+    },
+    "exploitation_split": {
+      "grandes": 220,
+      "petites": 13119,
+      "plantations": 2911
+    }
+  },
+  "zaap": {
+    "total": 144,
+    "area_ha": 33391.4,
+    "national_target": 400,
+    "target_label": "Feuille de route 2025",
+    "by_region": {
+      "Savanes": 42,
+      "Kara": 40,
+      "Maritime": 23,
+      "Plateaux": 21,
+      "Centrale": 18
+    }
+  },
+  "accessibility": {
+    "avg_distance_marche_km": 3.07,
+    "avg_distance_coop_km": 1.05,
+    "avg_distance_pepiniere_km": 8.47,
+    "pct_within_5km_marche": 84.6,
+    "sample_size": 500
+  },
+  "cooperatives": {
+    "by_region": {
+      "Plateaux": 2243,
+      "Savanes": 1337,
+      "Centrale": 1302,
+      "Maritime": 1186,
+      "Kara": 791
+    },
+    "ratios_per_1000_exploitations": {
+      "Maritime": 208.07,
+      "Plateaux": 856.43,
+      "Centrale": 1054.25,
+      "Kara": 404.19,
+      "Savanes": 282.13
+    }
+  },
+  "services_by_region": {
+    "Maritime": {
+      "marches": 205,
+      "cooperatives": 1186,
+      "pepinieres": 100
+    },
+    "Plateaux": {
+      "marches": 220,
+      "cooperatives": 2243,
+      "pepinieres": 218
+    },
+    "Centrale": {
+      "marches": 187,
+      "cooperatives": 1302,
+      "pepinieres": 60
+    },
+    "Kara": {
+      "marches": 254,
+      "cooperatives": 791,
+      "pepinieres": 118
+    },
+    "Savanes": {
+      "marches": 212,
+      "cooperatives": 1337,
+      "pepinieres": 232
+    }
+  },
+  "ml_clusters": [
+    {
+      "region": "Maritime",
+      "cluster": 1,
+      "stats": {
+        "exploitations": 5700,
+        "cooperatives": 1186,
+        "marches": 205
+      }
+    },
+    {
+      "region": "Plateaux",
+      "cluster": 0,
+      "stats": {
+        "exploitations": 2619,
+        "cooperatives": 2243,
+        "marches": 220
+      }
+    },
+    {
+      "region": "Centrale",
+      "cluster": 2,
+      "stats": {
+        "exploitations": 1235,
+        "cooperatives": 1302,
+        "marches": 187
+      }
+    },
+    {
+      "region": "Kara",
+      "cluster": 2,
+      "stats": {
+        "exploitations": 1957,
+        "cooperatives": 791,
+        "marches": 254
+      }
+    },
+    {
+      "region": "Savanes",
+      "cluster": 1,
+      "stats": {
+        "exploitations": 4739,
+        "cooperatives": 1337,
+        "marches": 212
+      }
+    }
+  ],
+  "agriculture_rural": {
+    "indicator_count": 36,
+    "year_range": [
+      1960,
+      2023
+    ],
+    "highlights": [
+      "Terres agricoles (% de la superficie) : 70.2 % (2021, tendance stable sur 5 ans).",
+      "Emploi dans l'agriculture (% de l'emploi total) : 30.8 % (2022, tendance à la baisse sur 5 ans).",
+      "Rendement céréalier (kg/ha) : 1,167.8 (2022, tendance stable sur 5 ans).",
+      "Consommation d'engrais (kg par hectare de terres arables) : 2.06 (2021, tendance à la baisse sur 5 ans).",
+      "Valeur ajoutée agricole (% du PIB) : 18.1 % (2023, tendance à la baisse sur 5 ans).",
+      "Population rurale (% de la population) : 55.5 % (2023, tendance stable sur 5 ans).",
+      "Indice de production alimentaire (2014-2016 = 100) : 128.2 (2022, tendance à la hausse sur 5 ans).",
+      "Accès à l'électricité en milieu rural (% de la pop. rurale) : 25.0 % (2022, tendance à la hausse sur 5 ans)."
+    ],
+    "featured": [
+      {
+        "code": "AG.LND.AGRI.ZS",
+        "name": "Terres agricoles (% de la superficie)",
+        "latest": {
+          "year": 2021,
+          "value": 70.2335
+        },
+        "latest_formatted": "70.2 %",
+        "trend": "stable",
+        "category": "Foncier & ressources"
+      },
+      {
+        "code": "SL.AGR.EMPL.ZS",
+        "name": "Emploi dans l'agriculture (% de l'emploi total)",
+        "latest": {
+          "year": 2022,
+          "value": 30.7981
+        },
+        "latest_formatted": "30.8 %",
+        "trend": "down",
+        "category": "Emploi agricole"
+      },
+      {
+        "code": "AG.YLD.CREL.KG",
+        "name": "Rendement céréalier (kg/ha)",
+        "latest": {
+          "year": 2022,
+          "value": 1167.8
+        },
+        "latest_formatted": "1,167.8",
+        "trend": "stable",
+        "category": "Production agricole"
+      },
+      {
+        "code": "AG.CON.FERT.ZS",
+        "name": "Consommation d'engrais (kg par hectare de terres arables)",
+        "latest": {
+          "year": 2021,
+          "value": 2.0648
+        },
+        "latest_formatted": "2.06",
+        "trend": "down",
+        "category": "Intrants & fertilisation"
+      },
+      {
+        "code": "NV.AGR.TOTL.ZS",
+        "name": "Valeur ajoutée agricole (% du PIB)",
+        "latest": {
+          "year": 2023,
+          "value": 18.1308
+        },
+        "latest_formatted": "18.1 %",
+        "trend": "down",
+        "category": "Économie agricole"
+      },
+      {
+        "code": "SP.RUR.TOTL.ZS",
+        "name": "Population rurale (% de la population)",
+        "latest": {
+          "year": 2023,
+          "value": 55.51
+        },
+        "latest_formatted": "55.5 %",
+        "trend": "stable",
+        "category": "Population rurale"
+      },
+      {
+        "code": "AG.PRD.FOOD.XD",
+        "name": "Indice de production alimentaire (2014-2016 = 100)",
+        "latest": {
+          "year": 2022,
+          "value": 128.24
+        },
+        "latest_formatted": "128.2",
+        "trend": "up",
+        "category": "Production agricole"
+      },
+      {
+        "code": "EG.ELC.ACCS.RU.ZS",
+        "name": "Accès à l'électricité en milieu rural (% de la pop. rurale)",
+        "latest": {
+          "year": 2022,
+          "value": 25.0
+        },
+        "latest_formatted": "25.0 %",
+        "trend": "up",
+        "category": "Infrastructures rurales"
+      }
+    ]
+  }
+}

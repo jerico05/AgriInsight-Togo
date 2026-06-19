@@ -1,0 +1,101 @@
+{
+  "downloaded_at": "2026-06-16T16:08:55.270964+00:00",
+  "datasets": {
+    "grandes_exploitations": {
+      "slug": "donnees-ouvertes-sur-les-grandes-exploitations-agricoles-etablissements",
+      "title": "Données Ouvertes sur les Grandes Exploitations Agricoles - Établissements",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-grandes-exploitations-agricoles-etablissements/20241218-205614/file-grandes-exploitations-agricoles-etablissements-18-12-2024-21-56-07.csv",
+      "resource_id": "cf0ffa97-cc9f-4167-84ac-38ed91db7df3",
+      "checksum": {
+        "type": "sha1",
+        "value": "f5572327a3e5cdf26951b202687163d5e7567896"
+      },
+      "filesize": 40847,
+      "local_path": "data\\raw\\grandes_exploitations.csv"
+    },
+    "petites_exploitations": {
+      "slug": "donnees-ouvertes-sur-les-petites-exploitations-agricoles-au-togo",
+      "title": "Données Ouvertes sur les Petites Exploitations Agricoles au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-petites-exploitations-agricoles-au-togo/20241223-165622/file-petites-exploitations-agricoles-23-12-2024-16-55-48.csv",
+      "resource_id": "5ce4439f-e14e-40fa-b473-0133c11d6a11",
+      "checksum": {
+        "type": "sha1",
+        "value": "0cd87644614f4514b68464c3e497954bed04e38d"
+      },
+      "filesize": 9613432,
+      "local_path": "data\\raw\\petites_exploitations.csv"
+    },
+    "plantations": {
+      "slug": "donnees-ouvertes-sur-les-etablissement-de-plantations-agricoles-au-togo",
+      "title": "Données Ouvertes sur les Etablissement de Plantations Agricoles au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-plantations-agricoles-au-togo/20241223-170025/file-plantations-agricoles-etablissements-23-12-2024-17-00-05.csv",
+      "resource_id": "ac8adac6-96b0-4b55-b56a-be844154ef6b",
+      "checksum": {
+        "type": "sha1",
+        "value": "6125505cef706a5b0d7107f3ef433718b4ada447"
+      },
+      "filesize": 610920,
+      "local_path": "data\\raw\\plantations.csv"
+    },
+    "zaap_formes": {
+      "slug": "donnees-ouvertes-sur-les-zaaps-formes-surfaciques-au-togo",
+      "title": "Données Ouvertes sur les ZAAPs - Formes Surfaciques au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-zaaps-formes-surfaciques-au-togo/20241224-080451/file-zaaps-formes-24-12-2024-08-04-34.csv",
+      "resource_id": "65f973eb-c2e7-4b08-a3d3-5d2701fea5bb",
+      "checksum": {
+        "type": "sha1",
+        "value": "d6fc26509f0e33b04553721580afe083287f3dbd"
+      },
+      "filesize": 691590,
+      "local_path": "data\\raw\\zaap_formes.csv"
+    },
+    "zaap_champs": {
+      "slug": "donnees-ouvertes-sur-les-zaaps-et-zapbs-champs-individuels-au-togo",
+      "title": "Données Ouvertes sur les ZAAPs et ZAPBs - Champs Individuels au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-zaaps-et-zapbs-champs-individuels-au-togo/20241224-081440/file-zaaps-et-zapbs-champs-individuels-24-12-2024-08-14-01.csv",
+      "resource_id": "0721de3d-926c-4033-b587-2a0386d06da8",
+      "checksum": {
+        "type": "sha1",
+        "value": "d32359b5fa7bd5061cee7c3ec01d79420ae9e740"
+      },
+      "filesize": 1024932,
+      "local_path": "data\\raw\\zaap_champs.csv"
+    },
+    "cooperatives": {
+      "slug": "donnees-ouvertes-sur-les-cooperatives-agricoles-au-togo",
+      "title": "Données Ouvertes sur les Coopératives Agricoles au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-cooperatives-agricoles-au-togo/20241223-161228/file-cooperatives-agricoles-23-12-2024-16-09-54.csv",
+      "resource_id": "c76ef6dc-29af-404e-a7ad-bbcad6836111",
+      "checksum": {
+        "type": "sha1",
+        "value": "9525dd2db20fbe68f7a0cedc033a06023f9a3728"
+      },
+      "filesize": 1538758,
+      "local_path": "data\\raw\\cooperatives.csv"
+    },
+    "pepinieres": {
+      "slug": "donnees-ouvertes-sur-les-pepinieres-agricoles-au-togo",
+      "title": "Données Ouvertes sur les Pépinières Agricoles au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-les-pepinieres-agricoles-au-togo/20241223-170402/file-pepinieres-agricoles-23-12-2024-17-03-30.csv",
+      "resource_id": "6377654a-5659-46a6-9582-ca624e6208ec",
+      "checksum": {
+        "type": "sha1",
+        "value": "afa7ce956feedde82c77a5143208e97f3afd2ebc"
+      },
+      "filesize": 187687,
+      "local_path": "data\\raw\\pepinieres.csv"
+    },
+    "agriculture_rural": {
+      "slug": "donnees-ouvertes-sur-lagriculture-et-le-developpement-rural-au-togo",
+      "title": "Données Ouvertes sur l'Agriculture et le Développement Rural au Togo",
+      "url": "https://opendata.gouv.tg/s/resources/donnees-ouvertes-sur-lagriculture-et-le-developpement-rural-au-togo/20241203-112523/agriculture-and-rural-development-tgo.csv",
+      "resource_id": "d2f1e88d-8144-4aa9-90d1-adcc96c07602",
+      "checksum": {
+        "type": "sha1",
+        "value": "37f262b36a74847f7d01d2c3b1dd95be10f7f0c3"
+      },
+      "filesize": 139827,
+      "local_path": "data\\raw\\agriculture_rural.csv"
+    }
+  }
+}

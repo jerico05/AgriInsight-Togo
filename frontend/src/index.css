@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #f4f5f7;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(123, 63, 228, 0.35) transparent;
+}
+
+body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #f4f5f7;
+}
+
+body::-webkit-scrollbar-thumb {
+  border: 2px solid #f4f5f7;
+  border-radius: 9999px;
+  background: rgba(123, 63, 228, 0.3);
+  background-clip: padding-box;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 63, 228, 0.52);
+  background-clip: padding-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Scrollbars modernes ─────────────────────────────────────────── */
+
+.scrollbar-modern {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(123, 63, 228, 0.35) transparent;
+}
+
+.scrollbar-modern::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.scrollbar-modern::-webkit-scrollbar-track {
+  margin: 4px 0;
+  background: transparent;
+}
+
+.scrollbar-modern::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: rgba(123, 63, 228, 0.28);
+  background-clip: padding-box;
+  transition: background 0.2s ease;
+}
+
+.scrollbar-modern::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 63, 228, 0.5);
+  background-clip: padding-box;
+}
+
+.scrollbar-modern::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.scrollbar-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar-track {
+  margin: 6px 0;
+  background: transparent;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  background-clip: padding-box;
+  transition: background 0.2s ease;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+  background-clip: padding-box;
+}
+
+.scrollbar-sidebar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.location-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
