@@ -2,7 +2,6 @@ from fastapi import APIRouter, HTTPException, Query
 
 from ai.report_generator import (
     generate_accessibility_report,
-    generate_decision_report_unified,
     generate_layer_report,
     generate_national_report,
     generate_rural_development_report,
@@ -25,11 +24,6 @@ def accessibility_report():
 @router.get("/rural-development")
 def rural_development_report():
     return generate_rural_development_report()
-
-
-@router.get("/decision")
-def decision_report():
-    return generate_decision_report_unified()
 
 
 @router.get("/layer/{name}")

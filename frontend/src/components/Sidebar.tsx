@@ -1,11 +1,9 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import {
-  Brain,
   ChevronDown,
   Handshake,
   LayoutDashboard,
   Navigation,
-  Sparkles,
   Sprout,
   Store,
   MapPinned,
@@ -13,9 +11,9 @@ import {
   Wheat,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { DATASETS } from '../config/datasets';
-import { useLayout } from '../context/LayoutContext';
+import { useLayout } from '../hooks/useLayout';
 
 const ICONS: Record<string, typeof Sprout> = {
   exploitations: Sprout,
@@ -37,15 +35,8 @@ function navClass(isActive: boolean) {
 }
 
 export default function Sidebar() {
-  const location = useLocation();
   const { sidebarOpen, isMobile, closeSidebar } = useLayout();
   const [analysesOpen, setAnalysesOpen] = useState(true);
-  const [iaOpen, setIaOpen] = useState(true);
-
-  useEffect(() => {
-    if (location.pathname.startsWith('/analyses')) setAnalysesOpen(true);
-    if (location.pathname.startsWith('/ia')) setIaOpen(true);
-  }, [location.pathname]);
 
   const handleNavClick = () => {
     if (isMobile) closeSidebar();
@@ -61,11 +52,9 @@ export default function Sidebar() {
         <div className="flex items-center gap-3">
           <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-400 to-fuchsia-500 shadow-lg shadow-violet-900/40">
             <Sprout className="h-5 w-5 text-white" strokeWidth={2.25} />
-            
           </div>
           <div>
             <p className="text-[15px] font-semibold leading-tight tracking-tight">AgriInsight</p>
-            <p className="text-xs font-medium text-violet-300/80">Intelligence agricole · Togo</p>
           </div>
         </div>
         {isMobile && (
@@ -138,40 +127,6 @@ export default function Sidebar() {
                   </NavLink>
                 );
               })}
-            </div>
-          )}
-        </div>
-
-        <div>
-          <button
-            type="button"
-            onClick={() => setIaOpen((o) => !o)}
-            className="mb-2 flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-300/70 transition hover:text-violet-200"
-          >
-            <span className="flex items-center gap-1.5">
-              <Sparkles className="h-3 w-3" strokeWidth={2.5} />
-              Intelligence IA
-            </span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${iaOpen ? 'rotate-0' : '-rotate-90'}`}
-              strokeWidth={2.5}
-            />
-          </button>
-          {iaOpen && (
-            <div className="space-y-0.5">
-              <NavLink to="/ia" end onClick={handleNavClick} className={({ isActive }) => navClass(isActive)}>
-                {({ isActive }) => (
-                  <>
-                    {isActive && (
-                      <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-violet-300" />
-                    )}
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/25 ring-1 ring-violet-400/25">
-                      <Brain className="h-4 w-4 text-violet-200" strokeWidth={2} />
-                    </span>
-                    Aide à la décision
-                  </>
-                )}
-              </NavLink>
             </div>
           )}
         </div>

@@ -14,6 +14,9 @@ import {
   type LayerAnalysis,
 } from '../../services/api';
 import { REGIONS } from '../../config/datasets';
+import ExportCsvButton from '../export/ExportCsvButton';
+import { buildLayerAnalysisCsvSections } from '../../utils/analysisCsvExport';
+import type { CsvSection } from '../../utils/csvExport';
 
 interface Props {
   layerId: string;
@@ -24,6 +27,8 @@ interface Props {
   isPolygon?: boolean;
   children?: React.ReactNode;
   extraKpis?: { label: string; value: string | number }[];
+  extraCsvSections?: CsvSection[];
+  exportFilename?: string;
 }
 
 export default function DatasetAnalysisLayout({
@@ -35,6 +40,8 @@ export default function DatasetAnalysisLayout({
   isPolygon = false,
   children,
   extraKpis = [],
+  extraCsvSections = [],
+  exportFilename,
 }: Props) {
   const [searchParams, setSearchParams] = useSearchParams();
   const regionParam = searchParams.get('region');
@@ -116,6 +123,18 @@ export default function DatasetAnalysisLayout({
   const regionListTitle =
     region !== 'all' ? `Préfectures — ${region}` : 'Répartition par région';
 
+  const csvSections =
+    analysis && !loading
+      ? buildLayerAnalysisCsvSections(
+          title,
+          layerId,
+          region,
+          analysis,
+          geojson,
+          extraCsvSections,
+        )
+      : [];
+
   return (
     <div className="space-y-6">
       {error && (
@@ -162,17 +181,24 @@ export default function DatasetAnalysisLayout({
             <p className="max-w-2xl text-sm text-gray-500">{description}</p>
           </div>
         </div>
-        <select
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
-          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-[#7B3FE4]"
-          aria-label="Filtrer par région"
-        >
-          <option value="all">Toutes les régions</option>
-          {REGIONS.map((r) => (
-            <option key={r} value={r}>{r}</option>
-          ))}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <ExportCsvButton
+            filename={exportFilename ?? layerId}
+            sections={csvSections}
+            disabled={loading || !analysis}
+          />
+          <select
+            value={region}
+            onChange={(e) => setRegion(e.target.value)}
+            className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-[#7B3FE4]"
+            aria-label="Filtrer par région"
+          >
+            <option value="all">Toutes les régions</option>
+            {REGIONS.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {region !== 'all' && !loading && geojson?.features.length === 0 && (

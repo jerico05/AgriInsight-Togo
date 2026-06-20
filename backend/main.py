@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 load_dotenv(ROOT.parent / ".env")
 
-from routes import analysis, decision, insights, kpis, layers, reports  # noqa: E402
+from routes import analysis, kpis, layers, reports  # noqa: E402
 
 app = FastAPI(
     title="AgriInsight Togo API",
@@ -35,11 +35,8 @@ app.include_router(kpis.router)
 app.include_router(layers.router)
 app.include_router(analysis.router)
 app.include_router(reports.router)
-app.include_router(decision.router)
-app.include_router(insights.router)
 
 
 @app.get("/api/health")
 def health():
     return {"status": "ok", "service": "AgriInsight Togo"}
-

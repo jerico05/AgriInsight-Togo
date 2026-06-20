@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { useLayout } from '../context/LayoutContext';
+import { useLayout } from '../hooks/useLayout';
 import SearchBar from './SearchBar';
 
 export default function Topbar() {

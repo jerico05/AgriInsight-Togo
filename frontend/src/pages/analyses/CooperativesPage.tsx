@@ -4,6 +4,7 @@ import CooperativeRatioChart from '../../components/charts/CooperativeRatioChart
 import StackedBarChart from '../../components/StackedBarChart';
 import { useApiData } from '../../hooks/useApiData';
 import { fetchCooperatives } from '../../services/api';
+import { buildCooperativesCsvSections } from '../../utils/analysisCsvExport';
 
 export default function CooperativesPage() {
   const { data } = useApiData('cooperatives', fetchCooperatives);
@@ -23,6 +24,8 @@ export default function CooperativesPage() {
       description="Cartographie et analyse du réseau coopératif togolais : densité, couverture régionale et ratios d'organisation."
       icon={Handshake}
       extraKpis={[{ label: 'Ratio moy. / 1000 exp.', value: avgRatio }]}
+      exportFilename="cooperatives"
+      extraCsvSections={data ? buildCooperativesCsvSections(data) : []}
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <CooperativeRatioChart ratios={ratios} />

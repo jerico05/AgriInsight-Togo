@@ -1,12 +1,11 @@
 # AgriInsight Togo
 
-Plateforme d'intelligence géospatiale pour l'aide à la décision agricole au Togo.
+Plateforme d'intelligence géospatiale pour l'analyse agricole au Togo.
 
 ## Fonctionnalités
 
 - **Tableau de bord** — KPIs, cartographie d'intensité régionale, graphiques
 - **Analyses détaillées** — Exploitations, coopératives, ZAAP, marchés, pépinières, accessibilité, développement rural
-- **IA décisionnelle** — Scores de priorité territoriale, recommandations d'infrastructures, rapports
 - **Rapports** — Génération et export Markdown par page d'analyse
 
 ## Sources de données
@@ -37,7 +36,6 @@ python scripts/preprocess.py
 cd backend
 pip install -r requirements.txt
 powershell -ExecutionPolicy Bypass -File run.ps1   # Windows
-# ou : python -m uvicorn main:app --reload --port 8000
 
 # 4. Frontend (nouveau terminal)
 cd frontend
@@ -54,7 +52,7 @@ agri-insight-togo/
 ├── data/raw/          # CSV téléchargés
 ├── data/processed/    # GeoJSON
 ├── data/exports/      # indicators.json, agriculture_rural.json
-├── scripts/           # Collecte, preprocessing, vérification API, rapports Word
+├── scripts/           # Collecte, preprocessing, vérification API
 ├── backend/           # API FastAPI
 └── frontend/          # React + Vite + Tailwind
 ```
@@ -71,8 +69,6 @@ agri-insight-togo/
 | `GET /api/analysis/cooperatives` | Réseau coopératif |
 | `GET /api/analysis/rural-development` | Indicateurs développement rural |
 | `GET /api/analysis/layer/{name}` | Analyse détaillée par couche |
-| `GET /api/insights` | Insights automatiques |
-| `GET /api/decision/analysis` | Aide à la décision territoriale |
 | `GET /api/reports/*` | Rapports d'analyse (Markdown) |
 
 Vérification : `python scripts/verify_api.py`

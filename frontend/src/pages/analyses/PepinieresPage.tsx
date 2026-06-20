@@ -9,6 +9,7 @@ export default function PepinieresPage() {
       title="Pépinières agricoles"
       description="Réseau de pépinières et accessibilité aux plants et intrants végétaux de qualité."
       icon={TreePine}
+      exportFilename="pepinieres"
     />
   );
 }

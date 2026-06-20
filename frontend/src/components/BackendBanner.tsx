@@ -11,7 +11,7 @@ export default function BackendBanner() {
       <div className="flex items-center gap-2">
         <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={2} />
         <span>
-          Backend inaccessible — {error || 'vérifiez que uvicorn tourne sur le port 8000.'}
+          Backend inaccessible — {error || 'lancez le backend (cd backend && .\\run.ps1).'}
         </span>
       </div>
       <button

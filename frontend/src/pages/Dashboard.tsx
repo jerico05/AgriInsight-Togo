@@ -6,16 +6,15 @@ import RegionalRankingPanel from '../components/charts/RegionalRankingPanel';
 import RegionalRadarChart from '../components/charts/RegionalRadarChart';
 import TopPrefecturesChart from '../components/charts/TopPrefecturesChart';
 import DonutChart from '../components/DonutChart';
-import InsightCard from '../components/InsightCard';
 import KpiCard from '../components/KpiCard';
 import RegionalIntensityMap from '../components/map/RegionalIntensityMap';
 import StackedBarChart from '../components/StackedBarChart';
 import PageLoader from '../components/ui/PageLoader';
+import ErrorBoundary from '../components/ui/ErrorBoundary';
 import { DATASETS } from '../config/datasets';
 import {
   fetchCooperatives,
   fetchDensity,
-  fetchInsights,
   fetchKpis,
   fetchNationalReport,
   fetchZaap,
@@ -32,7 +31,6 @@ export default function Dashboard() {
   const [prefectures, setPrefectures] = useState<Record<string, number>>({});
   const [services, setServices] = useState<Record<string, { marches: number; cooperatives: number; pepinieres: number }>>({});
   const [zaapByRegion, setZaapByRegion] = useState<Record<string, number>>({});
-  const [insights, setInsights] = useState<string[]>([]);
   const [compositionMode, setCompositionMode] = useState<'absolute' | 'percent'>('absolute');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -40,14 +38,13 @@ export default function Dashboard() {
   useEffect(() => {
     setLoading(true);
     setError(null);
-    Promise.all([fetchKpis(), fetchDensity(), fetchCooperatives(), fetchZaap(), fetchInsights()])
-      .then(([k, d, c, z, ins]) => {
+    Promise.all([fetchKpis(), fetchDensity(), fetchCooperatives(), fetchZaap()])
+      .then(([k, d, c, z]) => {
         setKpis(k);
         setDensity(d.by_region);
         setPrefectures(d.top_prefectures ?? {});
         setServices(c.services_by_region ?? {});
         setZaapByRegion(z.by_region ?? {});
-        setInsights(ins.insights);
       })
       .catch((e) => setError(getApiErrorMessage(e)))
       .finally(() => setLoading(false));
@@ -103,7 +100,9 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="flex flex-col gap-4">
-          <RegionalIntensityMap metrics={regionalMetrics} height={340} />
+          <ErrorBoundary title="La carte d’intensité régionale n’a pas pu se charger">
+            <RegionalIntensityMap metrics={regionalMetrics} height={340} />
+          </ErrorBoundary>
           <RegionalRankingPanel metrics={regionalMetrics} layout="horizontal" />
         </div>
       </section>
@@ -146,11 +145,9 @@ export default function Dashboard() {
 
       <StackedBarChart data={services} />
 
-      <InsightCard insights={insights.length ? insights.slice(0, 4) : []} title="Insights IA — AgriInsight" />
-
       <ReportPanel
         title="Rapport national — Tableau de bord"
-        description="Vue d'ensemble des indicateurs agricoles et insights clés"
+        description="Vue d'ensemble des indicateurs agricoles"
         filename="rapport-national"
         fetchReport={fetchNationalReport}
       />

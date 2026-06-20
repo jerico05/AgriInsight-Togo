@@ -1,6 +1,6 @@
 import { DATASETS, REGIONS } from './datasets';
 
-export type SearchCategory = 'page' | 'analyse' | 'region' | 'ia';
+export type SearchCategory = 'page' | 'analyse' | 'region';
 
 export interface SearchItem {
   id: string;
@@ -26,14 +26,6 @@ export const SEARCH_INDEX: SearchItem[] = [
     path: '/',
     keywords: ['dashboard', 'accueil', 'kpi', 'vue', 'ensemble', 'togolais'],
     category: 'page',
-  },
-  {
-    id: 'ia-decision',
-    label: 'Aide à la décision',
-    subtitle: 'Priorités territoriales et recommandations IA',
-    path: '/ia',
-    keywords: ['ia', 'décision', 'priorité', 'recommandation', 'investissement', 'rapport'],
-    category: 'ia',
   },
   ...DATASETS.map((d) => ({
     id: d.id,
@@ -86,5 +78,4 @@ export const CATEGORY_LABELS: Record<SearchCategory, string> = {
   page: 'Navigation',
   analyse: 'Analyse',
   region: 'Région',
-  ia: 'Intelligence IA',
 };

@@ -3,6 +3,7 @@ import DatasetAnalysisLayout from '../../components/analysis/DatasetAnalysisLayo
 import RegionProgressList from '../../components/RegionProgressList';
 import { useApiData } from '../../hooks/useApiData';
 import { fetchZaap } from '../../services/api';
+import { buildZaapCsvSections } from '../../utils/analysisCsvExport';
 
 export default function ZaapPage() {
   const { data: zaap } = useApiData('zaap', fetchZaap);
@@ -19,6 +20,8 @@ export default function ZaapPage() {
       description="Couverture des Zones d'Aménagement Agricole Planifiées : périmètres, superficie et répartition territoriale."
       icon={MapPinned}
       isPolygon
+      exportFilename="zaap"
+      extraCsvSections={zaap ? buildZaapCsvSections(zaap) : []}
       extraKpis={
         zaap
           ? [

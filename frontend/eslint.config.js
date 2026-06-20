@@ -18,5 +18,11 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Autorisé pour les effets de chargement de données (fetch API)
+      'react-hooks/set-state-in-effect': 'off',
+      // Hook utilitaire exporté à côté du Provider
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+    },
   },
 ])

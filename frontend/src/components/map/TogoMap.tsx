@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import { GeoJSON, MapContainer, TileLayer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import type { Layer, PathOptions } from 'leaflet';
 import { TOGO_BOUNDS, TOGO_CENTER, TOGO_ZOOM, REGION_BOUNDS, type TogoRegion } from '../../config/datasets';
 import { createLocationPinIcon } from './pinIcon';
+import MapMount from './MapMount';
 
 interface TogoMapProps {
   layerId: string;
@@ -80,6 +81,7 @@ export default function TogoMap({
   loading = false,
   regionFilter = 'all',
 }: TogoMapProps) {
+  const mapKey = useId();
   const featureCount = geojson?.features.length ?? 0;
   const pinSize = pinSizeForCount(featureCount);
 
@@ -100,7 +102,9 @@ export default function TogoMap({
           Chargement de la carte…
         </div>
       )}
+      <MapMount>
       <MapContainer
+        key={mapKey}
         center={TOGO_CENTER}
         zoom={TOGO_ZOOM}
         style={{ height: '100%', width: '100%' }}
@@ -143,6 +147,7 @@ export default function TogoMap({
           />
         )}
       </MapContainer>
+      </MapMount>
       <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1.5 text-xs shadow-sm">
         <span className="inline-block h-3 w-3 rounded-sm" style={{ background: color }} />
         <span className="font-medium text-gray-700">Togo</span>

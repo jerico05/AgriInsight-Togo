@@ -2,7 +2,8 @@ import { Outlet } from 'react-router-dom';
 import BackendBanner from './BackendBanner';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
-import { LayoutProvider, useLayout } from '../context/LayoutContext';
+import { LayoutProvider } from '../context/appLayoutContext';
+import { useLayout } from '../hooks/useLayout';
 
 function LayoutShell() {
   const { sidebarOpen, isMobile, closeSidebar } = useLayout();

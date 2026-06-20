@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MapPin, Search } from 'lucide-react';
 import { CATEGORY_LABELS, searchIndex, type SearchItem } from '../config/searchIndex';
-import { useLayout } from '../context/LayoutContext';
+import { useLayout } from '../hooks/useLayout';
 
 export default function SearchBar() {
   const navigate = useNavigate();
@@ -10,12 +10,11 @@ export default function SearchBar() {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [results, setResults] = useState<SearchItem[]>([]);
+  const results = useMemo(() => searchIndex(query), [query]);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setResults(searchIndex(query));
     setActiveIndex(0);
   }, [query]);
 

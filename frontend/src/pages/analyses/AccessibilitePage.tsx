@@ -1,10 +1,12 @@
 import { Navigation } from 'lucide-react';
 import AccessibilityMetricsChart from '../../components/charts/AccessibilityMetricsChart';
+import ExportCsvButton from '../../components/export/ExportCsvButton';
 import KpiCard from '../../components/KpiCard';
 import StackedBarChart from '../../components/StackedBarChart';
 import PageLoader from '../../components/ui/PageLoader';
 import { useApiData } from '../../hooks/useApiData';
 import { fetchAccessibility, fetchAccessibilityReport, fetchCooperatives } from '../../services/api';
+import { buildAccessibilityCsvSections } from '../../utils/analysisCsvExport';
 import ReportPanel from '../../components/reports/ReportPanel';
 
 export default function AccessibilitePage() {
@@ -13,20 +15,25 @@ export default function AccessibilitePage() {
 
   const services = cooperatives?.services_by_region ?? {};
   const loading = loadingAccess || loadingCoop;
+  const csvSections =
+    access && !loading ? buildAccessibilityCsvSections(access, services) : [];
 
   return (
     <div className="space-y-6">
-      <div>
-        <div className="mb-2 flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500 text-white">
-            <Navigation className="h-5 w-5" strokeWidth={2} />
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div className="mb-2 flex items-center gap-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500 text-white">
+              <Navigation className="h-5 w-5" strokeWidth={2} />
+            </div>
+            <h1 className="text-2xl font-bold text-gray-800">Accessibilité aux services</h1>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800">Accessibilité aux services</h1>
+          <p className="text-sm text-gray-500">
+            Analyse des distances et de la distribution régionale des services agricoles essentiels
+            {access?.sample_size ? ` (échantillon : ${access.sample_size} exploitations)` : ''}.
+          </p>
         </div>
-        <p className="text-sm text-gray-500">
-          Analyse des distances et de la distribution régionale des services agricoles essentiels
-          {access?.sample_size ? ` (échantillon : ${access.sample_size} exploitations)` : ''}.
-        </p>
+        <ExportCsvButton filename="accessibilite" sections={csvSections} disabled={loading || !access} />
       </div>
 
       {loading && <PageLoader label="Chargement des indicateurs d'accessibilité…" />}

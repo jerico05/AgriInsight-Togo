@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react';
+import { List } from 'lucide-react';
 
 interface Props {
   insights: string[];
@@ -10,7 +10,7 @@ export default function InsightCard({ insights, title = 'Synthèse — AgriInsig
     <div className="rounded-lg border border-[#e8dff5] bg-gradient-to-br from-[#f9f5ff] to-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
       <div className="mb-4 flex items-center gap-2">
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4B0082]/10">
-          <Sparkles className="h-4 w-4 text-[#4B0082]" strokeWidth={2} />
+          <List className="h-4 w-4 text-[#4B0082]" strokeWidth={2} />
         </div>
         <h3 className="text-sm font-semibold text-[#4B0082]">{title}</h3>
       </div>

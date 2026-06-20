@@ -4,10 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from ai.decision_engine import generate_decision_report
-from ai.insights_generator import generate_insights
 from services.data_loader import load_indicators
-from services.layer_analysis import LAYER_META, analyze_layer
+from services.layer_analysis import analyze_layer
 from services.rural_development import load_rural_development
 
 
@@ -157,7 +155,7 @@ def generate_national_report() -> dict:
     data = load_indicators()
     kpis = data.get("kpis", {})
     density = data.get("density", {}).get("by_region", {})
-    insights = generate_insights()[:6]
+    zaap = data.get("zaap", {})
 
     top_regions = sorted(
         ((r, v.get("total", 0)) for r, v in density.items()),
@@ -189,16 +187,24 @@ def generate_national_report() -> dict:
             "title": "Régions les plus denses (exploitations)",
             "bullets": [f"{r} : {n:,}".replace(",", " ") for r, n in top_regions],
         },
-        {
-            "title": "Insights automatiques",
-            "bullets": insights,
-        },
     ]
+
+    if zaap.get("total"):
+        target = zaap.get("national_target", 400)
+        progress = round(zaap["total"] / target * 100, 1) if target else 0
+        sections.append(
+            {
+                "title": "Couverture ZAAP",
+                "bullets": [
+                    f"{zaap['total']} zones recensées ({zaap.get('area_ha', 0):,.0f} ha)".replace(",", " "),
+                    f"Objectif national : {target} ({progress} % atteint)",
+                ],
+            }
+        )
 
     access = data.get("accessibility", {})
     if access:
-        sections.insert(
-            2,
+        sections.append(
             {
                 "title": "Accessibilité aux services",
                 "bullets": [
@@ -307,52 +313,3 @@ def generate_rural_development_report() -> dict:
         executive_summary=executive,
         sections=sections,
     )
-
-
-def generate_decision_report_unified() -> dict:
-    raw = generate_decision_report()
-    sections: list[dict] = [
-        {
-            "title": "Zones prioritaires",
-            "bullets": [
-                f"{r['region']} — score {r['score']}/100 (priorité {r['priority'].lower()})"
-                for r in raw.get("priority_regions", [])
-            ],
-        },
-        {
-            "title": "Recommandations",
-            "bullets": raw.get("recommendations", []),
-        },
-    ]
-
-    if raw.get("critical_zones"):
-        sections.insert(
-            1,
-            {
-                "title": "Zones critiques",
-                "bullets": [z["summary"] for z in raw["critical_zones"]],
-            },
-        )
-
-    infra = raw.get("infrastructure", {})
-    if infra:
-        infra_bullets = []
-        labels = {
-            "marches": "Marchés",
-            "cooperatives": "Coopératives",
-            "pepinieres": "Pépinières",
-            "zaap": "ZAAP",
-        }
-        for key, label in labels.items():
-            for item in infra.get(key, [])[:2]:
-                infra_bullets.append(f"{label} — {item['region']} ({item['score']}/100)")
-        sections.append({"title": "Infrastructures à créer", "bullets": infra_bullets})
-
-    report = _build_report(
-        title=raw.get("title", "Rapport IA — Aide à la décision"),
-        scope="Togo — analyse territoriale",
-        executive_summary=raw.get("executive_summary", ""),
-        sections=sections,
-    )
-    report["decision"] = raw
-    return report

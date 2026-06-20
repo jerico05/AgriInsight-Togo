@@ -27,10 +27,9 @@ ENDPOINTS: list[tuple[str, str]] = [
     ("GET", "/api/analysis/rural-development"),
     ("GET", "/api/analysis/layer/cooperatives"),
     ("GET", "/api/layers/cooperatives?limit=10"),
-    ("GET", "/api/insights"),
-    ("GET", "/api/decision/analysis"),
     ("GET", "/api/reports/national"),
-    ("GET", "/api/reports/decision"),
+    ("GET", "/api/reports/accessibility"),
+    ("GET", "/api/reports/rural-development"),
 ]
 
 

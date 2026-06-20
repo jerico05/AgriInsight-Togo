@@ -16,7 +16,7 @@ export function getApiErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
     const ax = error as AxiosError<{ detail?: string }>;
     if (ax.code === 'ECONNABORTED') return 'Délai dépassé — le serveur met trop de temps à répondre.';
-    if (!ax.response) return 'Impossible de joindre le backend. Démarrez-le sur le port 8000.';
+    if (!ax.response) return 'Impossible de joindre le backend. Lancez-le : cd backend && .\\run.ps1';
     if (ax.response.status === 404) {
       return 'Ressource introuvable (404). Redémarrez le backend : cd backend && npm run dev';
     }
@@ -180,8 +180,7 @@ export const fetchLayerAnalysis = (name: string, region?: string) => {
       .then((r) => r.data),
   );
 };
-export const fetchInsights = () =>
-  cachedFetch('insights', () => api.get<{ insights: string[] }>('/api/insights').then((r) => r.data));
+
 export const fetchLayer = (name: string, region?: string, limit = 2000) => {
   const key = `layer:${name}:${region ?? 'all'}:${limit}`;
   return cachedFetch(key, () =>
@@ -190,27 +189,6 @@ export const fetchLayer = (name: string, region?: string, limit = 2000) => {
       .then((r) => r.data),
   );
 };
-
-export interface PriorityRegion {
-  region: string;
-  score: number;
-  priority: string;
-  rank: number;
-  exploitations: number;
-  marches: number;
-  cooperatives: number;
-  pepinieres: number;
-  zaap: number;
-  components: Record<string, number>;
-}
-
-export interface InfraRecommendation {
-  region: string;
-  score: number;
-  label: string;
-  reason: string;
-  priority: string;
-}
 
 export interface AnalysisReportSection {
   title: string;
@@ -242,53 +220,6 @@ export const fetchLayerReport = (layer: string, region?: string) =>
       params: region && region !== 'all' ? { region } : undefined,
     })
     .then((r) => r.data);
-
-export interface CriticalZone {
-  region: string;
-  score: number;
-  priority: string;
-  deficits: string[];
-  summary: string;
-}
-
-export interface DecisionReport {
-  title: string;
-  generated_at: string | null;
-  executive_summary: string;
-  priority_regions: { region: string; score: number; priority: string; rank: number }[];
-  recommendations: string[];
-  infrastructure: {
-    marches: InfraRecommendation[];
-    cooperatives: InfraRecommendation[];
-    pepinieres: InfraRecommendation[];
-    zaap: InfraRecommendation[];
-  };
-  critical_zones: CriticalZone[];
-  insights: string[];
-}
-
-export interface DecisionAnalysis {
-  module: string;
-  methodology: {
-    formula: string;
-    weights: { key: string; pct: number; label: string }[];
-    priority_scale: { min: number; label: string }[];
-  };
-  national_context: Record<string, number | undefined>;
-  priority_regions: PriorityRegion[];
-  recommendations: DecisionReport['infrastructure'];
-  critical_zones: CriticalZone[];
-  insights: string[];
-  report: Omit<DecisionReport, 'title' | 'generated_at'>;
-}
-
-export const fetchDecisionAnalysis = () =>
-  cachedFetch('decision-analysis', () =>
-    api.get<DecisionAnalysis>('/api/decision/analysis').then((r) => r.data),
-  );
-
-export const fetchDecisionReport = () =>
-  api.get<AnalysisReport>('/api/reports/decision').then((r) => r.data);
 
 /** Statistiques de secours calculées côté client à partir du GeoJSON */
 export function statsFromGeojson(

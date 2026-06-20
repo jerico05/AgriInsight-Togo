@@ -1,6 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
-interface LayoutContextValue {
+export interface LayoutContextValue {
   sidebarOpen: boolean;
   isMobile: boolean;
   toggleSidebar: () => void;
@@ -8,11 +15,11 @@ interface LayoutContextValue {
   openSidebar: () => void;
 }
 
-const LayoutContext = createContext<LayoutContextValue | null>(null);
+export const LayoutContext = createContext<LayoutContextValue | null>(null);
 
 const DESKTOP_BREAKPOINT = 1024;
 
-export function LayoutProvider({ children }: { children: React.ReactNode }) {
+export function LayoutProvider({ children }: { children: ReactNode }) {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < DESKTOP_BREAKPOINT);
   const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= DESKTOP_BREAKPOINT);
 
@@ -38,10 +45,4 @@ export function LayoutProvider({ children }: { children: React.ReactNode }) {
   );
 
   return <LayoutContext.Provider value={value}>{children}</LayoutContext.Provider>;
-}
-
-export function useLayout() {
-  const ctx = useContext(LayoutContext);
-  if (!ctx) throw new Error('useLayout must be used within LayoutProvider');
-  return ctx;
 }

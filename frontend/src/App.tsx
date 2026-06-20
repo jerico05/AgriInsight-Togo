@@ -4,7 +4,6 @@ import Layout from './components/Layout';
 import PageLoader from './components/ui/PageLoader';
 
 const Dashboard = lazy(() => import('./pages/Dashboard'));
-const DecisionAIPage = lazy(() => import('./pages/DecisionAIPage'));
 const AccessibilitePage = lazy(() => import('./pages/analyses/AccessibilitePage'));
 const CooperativesPage = lazy(() => import('./pages/analyses/CooperativesPage'));
 const ExploitationsPage = lazy(() => import('./pages/analyses/ExploitationsPage'));
@@ -35,7 +34,6 @@ export default function App() {
             <Route path="analyses/pepinieres" element={<PepinieresPage />} />
             <Route path="analyses/accessibilite" element={<AccessibilitePage />} />
             <Route path="analyses/agriculture-rurale" element={<RuralDevelopmentPage />} />
-            <Route path="ia" element={<DecisionAIPage />} />
           </Route>
         </Routes>
       </Suspense>
